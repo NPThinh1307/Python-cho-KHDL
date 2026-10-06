@@ -1,6 +1,8 @@
 *.code-workspace
-*.DS_Store
 *.zip
+
+data/*
+
 # =========================
 # Bytecode & Caches
 # =========================
