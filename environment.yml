@@ -1,0 +1,15 @@
+name: P4DS
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.14.6
+  - pandas
+  - numpy
+  - opencv
+  - matplotlib
+  - ipykernel
+  - pytorch
+  - tqdm
+  - torchvision
+prefix: D:\App\Miniconda\envs\P4DS

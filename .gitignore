@@ -2,6 +2,7 @@
 *.zip
 
 Data/*
+Homework/*
 food-101.zip
 code.py
 file.py
