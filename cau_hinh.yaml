@@ -1,0 +1,33 @@
+du_an:
+  nhom: "Nhom 25"
+  thanh_vien: ["25280006", "25280009", "25280018", "25280040"]
+  cau_hoi: "Nhung linh vuc nghien cuu khoa hoc nao phat trien manh gan day va ty trong thay doi ra sao qua cac giai doan?"
+  seed: 20262
+
+duong_dan:
+  day_csv: "data/raw/day.csv"
+  category_json: "data/raw/category.json"
+  danh_muc_ngoai: "data/external/danh_muc_arxiv.csv"
+  du_lieu_trung_gian: "data/interim/du_lieu_hop_nhat.csv"
+  du_lieu_sach: "data/processed/du_lieu_sach.csv"
+  thu_muc_ket_qua: "ket_qua"
+  thu_muc_hinh: "ket_qua/hinh"
+  thu_muc_bang: "ket_qua/bang"
+  tep_tom_tat: "ket_qua/tom_tat.json"
+  tep_nhat_ky: "ket_qua/nhat_ky.log"
+
+luoc_do:
+  cot_bat_buoc_day: ["id", "title", "versions", "update_date", "authors_parsed"]
+  cot_bat_buoc_cat: ["id", "categories"]
+  tien_to_id_chuan: "https://arxiv.org/abs/"
+  regex_id_arxiv: "(?:https?://arxiv\\.org/abs/)?([a-z\\-]+/[0-9]+|[0-9]{4}\\.[0-9]{4,5}) (?:v[0-9]+)?"
+
+phan_tich:
+  giai_doan_gan_day_so_nam: 5
+  cac_moc_giai_doan:
+    - {ten: "Truoc 2010", tu_nam: 1990, den_nam: 2009}
+    - {ten: "2010-2014", tu_nam: 2010, den_nam: 2014}
+    - {ten: "2015-2019", tu_nam: 2015, den_nam: 2019}
+    - {ten: "2020-nay", tu_nam: 2020, den_nam: 2030}
+  top_linh_vuc: 10
+  dpi_bieu_do: 150
