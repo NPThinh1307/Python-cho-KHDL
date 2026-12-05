@@ -1,14 +1,12 @@
 *.code-workspace
 *.zip
 
-Data/*
+data/*
 Homework/*
-food-101.zip
 code.py
 file.py
 code.ipynb
-nearest_neighbor_test_256x256.png
-Linear-Classsification-Model.ipynb
+
 
 # =========================
 # Bytecode & Caches
