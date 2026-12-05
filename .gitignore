@@ -2,6 +2,8 @@
 *.zip
 
 data/*
+!data/external/
+!data/external/danh_muc_arxiv.csv
 Homework/*
 code.py
 file.py

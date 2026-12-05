@@ -1,0 +1,177 @@
+ma_danh_muc,ten_linh_vuc,nhom_linh_vuc
+acc-phys,Accelerator Physics,Vat ly
+adap-org,Adaptation and Self-Organizing Systems,Vat ly
+alg-geom,Algebraic Geometry,Toan hoc
+ao-sci,Atmospheric and Oceanic Physics,Vat ly
+astro-ph,Astrophysics,Vat ly
+astro-ph.CO,Cosmology and Nongalactic Astrophysics,Vat ly
+astro-ph.EP,Earth and Planetary Astrophysics,Vat ly
+astro-ph.GA,Astrophysics of Galaxies,Vat ly
+astro-ph.HE,High Energy Astrophysical Phenomena,Vat ly
+astro-ph.IM,Instrumentation and Methods for Astrophysics,Vat ly
+astro-ph.SR,Solar and Stellar Astrophysics,Vat ly
+atom-ph,Atomic Physics,Vat ly
+bayes-an,"Bayesian Analysis (Data Analysis, Statistics and Probability)",Vat ly
+chao-dyn,Chaotic Dynamics,Vat ly
+chem-ph,Chemical Physics,Vat ly
+cmp-lg,Computation and Language,Khoa hoc May tinh
+comp-gas,Cellular Automata and Lattice Gases,Vat ly
+cond-mat,Condensed Matter,Vat ly
+cond-mat.dis-nn,Disordered Systems and Neural Networks,Vat ly
+cond-mat.mes-hall,Mesoscale and Nanoscale Physics,Vat ly
+cond-mat.mtrl-sci,Materials Science,Vat ly
+cond-mat.other,Other Condensed Matter,Vat ly
+cond-mat.quant-gas,Quantum Gases,Vat ly
+cond-mat.soft,Soft Condensed Matter,Vat ly
+cond-mat.stat-mech,Statistical Mechanics,Vat ly
+cond-mat.str-el,Strongly Correlated Electrons,Vat ly
+cond-mat.supr-con,Superconductivity,Vat ly
+cs.AI,Artificial Intelligence,Khoa hoc May tinh
+cs.AR,Hardware Architecture,Khoa hoc May tinh
+cs.CC,Computational Complexity,Khoa hoc May tinh
+cs.CE,"Computational Engineering, Finance, and Science",Khoa hoc May tinh
+cs.CG,Computational Geometry,Khoa hoc May tinh
+cs.CL,Computation and Language,Khoa hoc May tinh
+cs.CR,Cryptography and Security,Khoa hoc May tinh
+cs.CV,Computer Vision and Pattern Recognition,Khoa hoc May tinh
+cs.CY,Computers and Society,Khoa hoc May tinh
+cs.DB,Databases,Khoa hoc May tinh
+cs.DC,"Distributed, Parallel, and Cluster Computing",Khoa hoc May tinh
+cs.DL,Digital Libraries,Khoa hoc May tinh
+cs.DM,Discrete Mathematics,Khoa hoc May tinh
+cs.DS,Data Structures and Algorithms,Khoa hoc May tinh
+cs.ET,Emerging Technologies,Khoa hoc May tinh
+cs.FL,Formal Languages and Automata Theory,Khoa hoc May tinh
+cs.GL,General Literature,Khoa hoc May tinh
+cs.GR,Graphics,Khoa hoc May tinh
+cs.GT,Computer Science and Game Theory,Khoa hoc May tinh
+cs.HC,Human-Computer Interaction,Khoa hoc May tinh
+cs.IR,Information Retrieval,Khoa hoc May tinh
+cs.IT,Information Theory,Khoa hoc May tinh
+cs.LG,Machine Learning,Khoa hoc May tinh
+cs.LO,Logic in Computer Science,Khoa hoc May tinh
+cs.MA,Multiagent Systems,Khoa hoc May tinh
+cs.MM,Multimedia,Khoa hoc May tinh
+cs.MS,Mathematical Software,Khoa hoc May tinh
+cs.NA,Numerical Analysis,Khoa hoc May tinh
+cs.NE,Neural and Evolutionary Computing,Khoa hoc May tinh
+cs.NI,Networking and Internet Architecture,Khoa hoc May tinh
+cs.OH,Other Computer Science,Khoa hoc May tinh
+cs.OS,Operating Systems,Khoa hoc May tinh
+cs.PF,Performance,Khoa hoc May tinh
+cs.PL,Programming Languages,Khoa hoc May tinh
+cs.RO,Robotics,Khoa hoc May tinh
+cs.SC,Symbolic Computation,Khoa hoc May tinh
+cs.SD,Sound,Khoa hoc May tinh
+cs.SE,Software Engineering,Khoa hoc May tinh
+cs.SI,Social and Information Networks,Khoa hoc May tinh
+cs.SY,Systems and Control,Khoa hoc May tinh
+dg-ga,Differential Geometry,Toan hoc
+econ.EM,Econometrics,Kinh te hoc
+econ.GN,General Economics,Kinh te hoc
+econ.TH,Theoretical Economics,Kinh te hoc
+eess.AS,Audio and Speech Processing,Ky thuat Dien & He thong
+eess.IV,Image and Video Processing,Ky thuat Dien & He thong
+eess.SP,Signal Processing,Ky thuat Dien & He thong
+eess.SY,Systems and Control,Ky thuat Dien & He thong
+funct-an,Functional Analysis,Toan hoc
+gr-qc,General Relativity and Quantum Cosmology,Vat ly
+hep-ex,High Energy Physics - Experiment,Vat ly
+hep-lat,High Energy Physics - Lattice,Vat ly
+hep-ph,High Energy Physics - Phenomenology,Vat ly
+hep-th,High Energy Physics - Theory,Vat ly
+math-ph,Mathematical Physics,Vat ly
+math.AC,Commutative Algebra,Toan hoc
+math.AG,Algebraic Geometry,Toan hoc
+math.AP,Analysis of PDEs,Toan hoc
+math.AT,Algebraic Topology,Toan hoc
+math.CA,Classical Analysis and ODEs,Toan hoc
+math.CO,Combinatorics,Toan hoc
+math.CT,Category Theory,Toan hoc
+math.CV,Complex Variables,Toan hoc
+math.DG,Differential Geometry,Toan hoc
+math.DS,Dynamical Systems,Toan hoc
+math.FA,Functional Analysis,Toan hoc
+math.GM,General Mathematics,Toan hoc
+math.GN,General Topology,Toan hoc
+math.GR,Group Theory,Toan hoc
+math.GT,Geometric Topology,Toan hoc
+math.HO,History and Overview,Toan hoc
+math.IT,Information Theory,Toan hoc
+math.KT,K-Theory and Homology,Toan hoc
+math.LO,Logic,Toan hoc
+math.MG,Metric Geometry,Toan hoc
+math.MP,Mathematical Physics,Toan hoc
+math.NA,Numerical Analysis,Toan hoc
+math.NT,Number Theory,Toan hoc
+math.OA,Operator Algebras,Toan hoc
+math.OC,Optimization and Control,Toan hoc
+math.PR,Probability,Toan hoc
+math.QA,Quantum Algebra,Toan hoc
+math.RA,Rings and Algebras,Toan hoc
+math.RT,Representation Theory,Toan hoc
+math.SG,Symplectic Geometry,Toan hoc
+math.SP,Spectral Theory,Toan hoc
+math.ST,Statistics Theory,Toan hoc
+mtrl-th,Materials Science,Vat ly
+nlin.AO,Adaptation and Self-Organizing Systems,Vat ly
+nlin.CD,Chaotic Dynamics,Vat ly
+nlin.CG,Cellular Automata and Lattice Gases,Vat ly
+nlin.PS,Pattern Formation and Solitons,Vat ly
+nlin.SI,Exactly Solvable and Integrable Systems,Vat ly
+nucl-ex,Nuclear Experiment,Vat ly
+nucl-th,Nuclear Theory,Vat ly
+patt-sol,Pattern Formation and Solitons,Vat ly
+physics.acc-ph,Accelerator Physics,Vat ly
+physics.ao-ph,Atmospheric and Oceanic Physics,Vat ly
+physics.app-ph,Applied Physics,Vat ly
+physics.atm-clus,Atomic and Molecular Clusters,Vat ly
+physics.atom-ph,Atomic Physics,Vat ly
+physics.bio-ph,Biological Physics,Vat ly
+physics.chem-ph,Chemical Physics,Vat ly
+physics.class-ph,Classical Physics,Vat ly
+physics.comp-ph,Computational Physics,Vat ly
+physics.data-an,"Data Analysis, Statistics and Probability",Vat ly
+physics.ed-ph,Physics Education,Vat ly
+physics.flu-dyn,Fluid Dynamics,Vat ly
+physics.gen-ph,General Physics,Vat ly
+physics.geo-ph,Geophysics,Vat ly
+physics.hist-ph,History and Philosophy of Physics,Vat ly
+physics.ins-det,Instrumentation and Detectors,Vat ly
+physics.med-ph,Medical Physics,Vat ly
+physics.optics,Optics,Vat ly
+physics.plasm-ph,Plasma Physics,Vat ly
+physics.pop-ph,Popular Physics,Vat ly
+physics.soc-ph,Physics and Society,Vat ly
+physics.space-ph,Space Physics,Vat ly
+plasm-ph,Plasma Physics,Vat ly
+q-alg,Quantum Algebra,Toan hoc
+q-bio,Quantitative Biology,Sinh hoc Dinh luong
+q-bio.BM,Biomolecules,Sinh hoc Dinh luong
+q-bio.CB,Cell Behavior,Sinh hoc Dinh luong
+q-bio.GN,Genomics,Sinh hoc Dinh luong
+q-bio.MN,Molecular Networks,Sinh hoc Dinh luong
+q-bio.NC,Neurons and Cognition,Sinh hoc Dinh luong
+q-bio.OT,Other Quantitative Biology,Sinh hoc Dinh luong
+q-bio.PE,Populations and Evolution,Sinh hoc Dinh luong
+q-bio.QM,Quantitative Methods,Sinh hoc Dinh luong
+q-bio.SC,Subcellular Processes,Sinh hoc Dinh luong
+q-bio.TO,Tissues and Organs,Sinh hoc Dinh luong
+q-fin.CP,Computational Finance,Tai chinh Dinh luong
+q-fin.EC,Economics,Tai chinh Dinh luong
+q-fin.GN,General Finance,Tai chinh Dinh luong
+q-fin.MF,Mathematical Finance,Tai chinh Dinh luong
+q-fin.PM,Portfolio Management,Tai chinh Dinh luong
+q-fin.PR,Pricing of Securities,Tai chinh Dinh luong
+q-fin.RM,Risk Management,Tai chinh Dinh luong
+q-fin.ST,Statistical Finance,Tai chinh Dinh luong
+q-fin.TR,Trading and Market Microstructure,Tai chinh Dinh luong
+quant-ph,Quantum Physics,Vat ly
+solv-int,Exactly Solvable and Integrable Systems,Vat ly
+stat.AP,Applications,Thong ke
+stat.CO,Computation,Thong ke
+stat.ME,Methodology,Thong ke
+stat.ML,Machine Learning,Thong ke
+stat.OT,Other Statistics,Thong ke
+stat.TH,Statistics Theory,Thong ke
+supr-con,Superconductivity,Vat ly
