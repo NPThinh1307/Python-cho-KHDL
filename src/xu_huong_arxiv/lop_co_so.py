@@ -13,11 +13,11 @@ import pandas as pd
 class LoiDuAnArxiv(Exception):
     """Lop ngoai le goc cho toan bo chuong trinh phan tich arXiv."""
     thong_bao_mac_dinh = "Da xay ra loi trong chuong trinh phan tich arXiv"
-
     def __init__(self, thong_bao: str | None = None) -> None:
         #Neu khong truyen thong bao thi dung thong bao mac dinh cua lop
-        noi_dung = thong_bao if thong_bao else self.thong_bao_mac_dinh
-        super().__init__(noi_dung)
+        if thong_bao is None:
+            thong_bao = self.thong_bao_mac_dinh
+        super().__init__(thong_bao)
 
 class LoiCauHinhError(LoiDuAnArxiv):
     """Phat ra khi tep cau hinh thieu khoa hoac gia tri khong hop le."""
@@ -34,5 +34,6 @@ class LoiDinhDangDuLieuError(LoiDuAnArxiv):
 class LoiDuLieuRongError(LoiDuAnArxiv):
     """Phat ra khi bang du lieu rong khong the xu ly tiep."""
     thong_bao_mac_dinh = "Bang du lieu rong, khong the xu ly tiep"
+
 def lop_truu_tuong():
     pass
