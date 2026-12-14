@@ -317,56 +317,212 @@ class CauHinh:
 
     @property
     def du_an(self) -> dict[str, Any]:
-        return {}
+        """Tra ve nhom thong tin chung cua du an.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Tu dien thong tin du an.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return dict(self._du_lieu["du_an"])
 
     @property
     def nhom(self) -> str:
-        return f""
+        """Tra ve ma so nhom thuc hien do an.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Chuoi ma so nhom.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return str(self._du_lieu["du_an"].get("nhom", "25"))
 
     @property
     def thanh_vien(self) -> list[str]:
-        return []
+        """Tra ve danh sach MSSV cac thanh vien trong nhom.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Danh sach chuoi MSSV.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return [str(tv) for tv in self._du_lieu["du_an"].get("thanh_vien", [])]
 
     @property
     def cau_hoi(self) -> str:
-        return f""
+        """Tra ve cau hoi phan tich chinh cua du an.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Chuoi cau hoi phan tich.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return str(self._du_lieu["du_an"].get("cau_hoi", ""))
 
     @property
     def seed(self) -> int:
-        return 0
+        """Tra ve gia tri seed co dinh dam bao tinh tai lap.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            So nguyen seed.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return int(self._du_lieu["du_an"].get("seed", 20262))
 
     @property
     def duong_dan(self) -> dict[str, Path]:
-        return {}
+        """Tra ve tu dien anh xa ten duong dan sang doi tuong Path.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Tu dien {ten_khoa: Path}.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return {k: Path(v) for k, v in self._du_lieu["duong_dan"].items()}
 
     @property
     def luoc_do(self) -> dict[str, Any]:
-        return {}
+        """Tra ve nhom cau hinh luoc do cot va quy tac id.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Tu dien luoc do cot.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return dict(self._du_lieu["luoc_do"])
 
     @property
     def tien_to_id(self) -> str:
-        return f""
+        """Tra ve tien to chuan cho ma dinh danh arXiv.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Chuoi tien to URL arXiv.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return str(
+            self._du_lieu["luoc_do"].get("tien_to_id_chuan", "https://arxiv.org/abs/")
+        )
 
     @property
     def chuan_hoa_danh_muc(self) -> dict[str, Any]:
-        return {}
+        """Tra ve quy tac chuan hoa danh muc va anh xa nhom du phong.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Tu dien quy tac chuan hoa danh muc.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return dict(self._du_lieu.get("chuan_hoa_danh_muc", {}))
 
     @property
     def phan_tich(self) -> dict[str, Any]:
-        return {}
+        """Tra ve nhom tham so phan tich va truc quan hoa.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Tu dien tham so phan tich.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return dict(self._du_lieu["phan_tich"])
 
     @property
     def cac_moc_giai_doan(self) -> list[dict[str, Any]]:
-        return []
+        """Tra ve danh sach cac moc giai doan thoi gian.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Danh sach tu dien {ten, tu_nam, den_nam}.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return list(self._du_lieu["phan_tich"]["cac_moc_giai_doan"])
 
     @property
     def top_linh_vuc(self) -> int:
-        return 0
+        """Tra ve so luong linh vuc hang dau can thong ke va ve bieu do.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            So nguyen top_linh_vuc.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return int(self._du_lieu["phan_tich"].get("top_linh_vuc", 10))
 
     @property
     def top_cap_lien_nganh(self) -> int:
-        return 0
+        """Tra ve so cap danh muc dong xuat hien hang dau.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            So nguyen top_cap_lien_nganh.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return int(self._du_lieu["phan_tich"].get("top_cap_lien_nganh", 10))
 
     @property
     def dpi_bieu_do(self) -> int:
-        return 0
+        """Tra ve do phan giai DPI cua bieu do PNG.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            So nguyen DPI (>= 150).
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        return int(self._du_lieu["phan_tich"].get("dpi_bieu_do", 150))
