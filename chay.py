@@ -243,5 +243,76 @@ class QuyTrinhPhanTich:
         print("[xong] lam-sach")
         return df_sach
 
+    def _tai_du_lieu_sach(self) -> pd.DataFrame:
+        """Nap lai du lieu sach tu data/processed/ neu chua co trong bo nho.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Bang DataFrame du lieu sach.
+
+        Ngoai le:
+            LoiDuAnArxiv: khi tep du lieu sach chua ton tai hoac thieu cot.
+        """
+        from xu_huong_arxiv.nap import BoNapCsv
+
+        if self._df_sach is not None:
+            return self._df_sach
+
+        dd = self._cau_hinh.duong_dan
+        ld = self._cau_hinh.luoc_do
+        bo_nap = BoNapCsv(dd["du_lieu_sach"], ld["cot_bat_buoc_sach"])
+        df_sach = bo_nap.nap()
+        for cot_bool in ("la_lien_nganh", "co_doi", "co_journal_ref", "co_xuat_ban_chinh_thuc"):
+            if cot_bool in df_sach.columns:
+                df_sach[cot_bool] = df_sach[cot_bool].astype(bool)
+        self._df_sach = df_sach
+        self._so_dong_sach = int(len(df_sach))
+        return df_sach
+
+    def chay_phan_tich(self) -> dict[str, object]:
+        """Thuc thi giai doan phan tich, xuat cac bang CSV vao ket_qua/bang/.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Tu dien ket qua tra loi 5 cau hoi cua do an.
+
+        Ngoai le:
+            LoiDuAnArxiv: khi du lieu sach thieu hoac khong hop le.
+        """
+        from xu_huong_arxiv.phan_tich import BoPhanTichXuHuong
+
+        self._logger.info("=== BAT DAU GIAI DOAN: phan-tich ===")
+        df_sach = self._tai_du_lieu_sach()
+        bo_pt = BoPhanTichXuHuong(df_sach, self._cau_hinh)
+        self._logger.info("Khoi tao %s", repr(bo_pt))
+
+        thu_muc_bang = self._cau_hinh.duong_dan["thu_muc_bang"]
+        thu_muc_bang.mkdir(parents=True, exist_ok=True)
+
+        cac_bang: list[tuple[str, pd.DataFrame]] = [
+            ("b1_tang_truong_danh_muc_gan_day.csv", bo_pt.bang_tang_truong_gan_day()),
+            ("b2_phat_trien_theo_giai_doan.csv", bo_pt.bang_phat_trien_theo_giai_doan()),
+            ("b3_chuoi_thoi_gian_truot_3_nam.csv", bo_pt.bang_chuoi_thoi_gian_truot()),
+            ("b4_lien_nganh_theo_giai_doan.csv", bo_pt.bang_lien_nganh_theo_giai_doan()),
+            ("b5_top_cap_dong_xuat_hien.csv", bo_pt.bang_top_cap_dong_xuat_hien()),
+            ("b6_tac_gia_va_phien_ban.csv", bo_pt.bang_tac_gia_va_phien_ban()),
+            ("b7_xuat_ban_chinh_thuc.csv", bo_pt.bang_xuat_ban_chinh_thuc()),
+            ("b8_tong_hop_theo_nhom_linh_vuc.csv", bo_pt.tong_hop(["nhom_linh_vuc_chinh"])),
+        ]
+
+        self._danh_sach_bang = []
+        for ten_tep, bang in cac_bang:
+            duong_dan_bang = thu_muc_bang / ten_tep
+            bang.to_csv(duong_dan_bang, index=False, encoding="utf-8")
+            self._danh_sach_bang.append(duong_dan_bang)
+            self._logger.info("Da xuat bang '%s' (%d dong).", duong_dan_bang, len(bang))
+
+        self._ket_qua_cau_hoi = bo_pt.tra_loi_cau_hoi()
+        print("[xong] phan-tich")
+        return self._ket_qua_cau_hoi
 
 
