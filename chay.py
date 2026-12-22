@@ -118,5 +118,66 @@ class QuyTrinhPhanTich:
         np.random.seed(self._cau_hinh.seed)
 
 
+    def _doc_tom_tat_hien_co(self) -> dict[str, Any]:
+        """Doc tep tom_tat.json hien co neu chay rieng le tung giai doan.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Tu dien tom tat hien co hoac tu dien rong neu chua ton tai.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        tep = self._cau_hinh.duong_dan["tep_tom_tat"]
+        if tep.exists() and tep.is_file():
+            try:
+                with tep.open("r", encoding="utf-8") as f:
+                    du_lieu = json.load(f)
+                if isinstance(du_lieu, dict):
+                    return du_lieu
+            except (OSError, ValueError):
+                return {}
+        return {}
+
+    def chay_nap(self) -> pd.DataFrame:
+        """Thuc thi giai doan nap va hop nhat day.csv voi category.json ra interim.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Bang DataFrame hop nhat da duoc luu vao data/interim/.
+
+        Ngoai le:
+            LoiDuAnArxiv: khi thieu tep nguon, sai dinh dang hoac thieu cot.
+        """
+        from xu_huong_arxiv.nap import BoHopNhatNguon, BoNapCsv, BoNapJson
+
+        self._logger.info("=== BAT DAU GIAI DOAN: nap ===")
+        dd = self._cau_hinh.duong_dan
+        ld = self._cau_hinh.luoc_do
+
+        bo_day = BoNapCsv(dd["day_csv"], ld["cot_bat_buoc_day"])
+        bo_cat = BoNapJson(dd["category_json"], ld["cot_bat_buoc_cat"])
+        bo_hop = BoHopNhatNguon(bo_day, bo_cat, self._cau_hinh)
+
+        df_hop = bo_hop.hop_nhat()
+        tep_interim = dd["du_lieu_trung_gian"]
+        tep_interim.parent.mkdir(parents=True, exist_ok=True)
+        df_hop.to_csv(tep_interim, index=False, encoding="utf-8")
+
+        self._df_hop_nhat = df_hop
+        self._so_dong_tho = int(len(df_hop))
+        self._logger.info(
+            "Da luu du lieu trung gian '%s' (%d dong). Thong ke doi chieu: %s",
+            tep_interim,
+            len(df_hop),
+            bo_hop.thong_ke_doi_chieu,
+        )
+        print("[xong] nap")
+        return df_hop
+
 
 
