@@ -1,0 +1,6 @@
+id,title,journal-ref,doi,versions,update_date,authors_parsed,categories
+https://arxiv.org/abs/2001.00001,"Paper One","J. Phys. 2020",10.1000/p1,"[{""version"": ""v1"", ""created"": ""Wed, 1 Jan 2020 10:00:00 GMT""}]",2020-02-01,"[[""A"", ""B."", """"]]","hep-ph"
+2001.00001,"Paper One","J. Phys. 2020",10.1000/p1,"[{""version"": ""v1"", ""created"": ""Wed, 1 Jan 2020 10:00:00 GMT""}]",2020-01-15,"[[""A"", ""B."", """"]]","hep-ph"
+2102.00002,"Paper Two",,,"[{""version"": ""v1"", ""created"": ""Mon, 1 Feb 2021 10:00:00 GMT""}]",2021-03-01,"[[""C"", ""D."", """"], [""E"", ""F."", """"]]","cs.LG  cs.AI"
+https://arxiv.org/abs/2203.00003,"Paper Three","Math Ann 2022",10.1000/p3,"[{""version"": ""v1"", ""created"": ""Tue, 1 Mar 2022 10:00:00 GMT""}]",2022-04-01,"[[""G"", ""H."", """"]]","alg-geom math.CO"
+2304.00004,"Paper Four Broken JSON",,,"khong_phai_json",2023-05-01,"[[""I"", ""J."", """"]]","cs.CV"
