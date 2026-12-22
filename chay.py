@@ -486,5 +486,67 @@ def tao_bo_phan_tich_tham_so() -> argparse.ArgumentParser:
     )
     return parser
 
+def main(argv: list[str] | None = None) -> int:
+    """Ham dieu phoi chinh cho diem vao chay.py, bat moi ngoai le sach se.
 
+    Tham so:
+        argv: danh sach tham so dong lenh tuy chon (dung cho kiem thu).
+
+    Tra ve:
+        Ma thoat chuong trinh: 0 neu thanh cong, khac 0 neu co loi.
+
+    Ngoai le:
+        Khong de tran ngoai le ra man hinh.
+    """
+    _chuan_bi_duong_dan_goi()
+    from xu_huong_arxiv.cau_hinh import CauHinh
+    from xu_huong_arxiv.lop_co_so import LoiDuAnArxiv
+
+    parser = tao_bo_phan_tich_tham_so()
+    try:
+        tham_so = parser.parse_args(argv)
+    except SystemExit as thoat:
+        ma = thoat.code if isinstance(thoat.code, int) else 1
+        return ma
+
+    bat_dau = time.perf_counter()
+    try:
+        cau_hinh = CauHinh.tu_tep(tham_so.cau_hinh)
+        logger = _cau_hinh_nhat_ky(
+            cau_hinh.duong_dan["tep_nhat_ky"],
+            ghi_de=(tham_so.giai_doan == "tat-ca"),
+        )
+        logger.info(
+            "Khoi dong chuong trinh: giai_doan=%s, cau_hinh=%s, %s",
+            tham_so.giai_doan,
+            tham_so.cau_hinh,
+            repr(cau_hinh),
+        )
+
+        quy_trinh = QuyTrinhPhanTich(cau_hinh, logger)
+        giai_doan = tham_so.giai_doan
+
+        if giai_doan in ("nap", "tat-ca"):
+            quy_trinh.chay_nap()
+        if giai_doan in ("lam-sach", "tat-ca"):
+            quy_trinh.chay_lam_sach()
+        if giai_doan in ("phan-tich", "tat-ca"):
+            quy_trinh.chay_phan_tich()
+        if giai_doan in ("bieu-do", "tat-ca"):
+            quy_trinh.chay_bieu_do()
+
+        thoi_gian = time.perf_counter() - bat_dau
+        if giai_doan in ("phan-tich", "bieu-do", "tat-ca"):
+            quy_trinh.ghi_tom_tat(thoi_gian)
+        return 0
+    except LoiDuAnArxiv as loi:
+        sys.stderr.write(f"[LOI] {loi}\n")
+        return 1
+    except Exception as loi:
+        sys.stderr.write(f"[LOI HE THONG] {type(loi).__name__}: {loi}\n")
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
 
