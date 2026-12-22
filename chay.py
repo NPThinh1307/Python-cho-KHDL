@@ -316,3 +316,145 @@ class QuyTrinhPhanTich:
         return self._ket_qua_cau_hoi
 
 
+    def chay_bieu_do(self) -> list[Path]:
+        """Thuc thi giai doan truc quan hoa va luu 5 bieu do PNG vao ket_qua/hinh/.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Danh sach duong dan cac tep hinh PNG da duoc xuat.
+
+        Ngoai le:
+            LoiDuAnArxiv: khi du lieu sach thieu hoac khong hop le.
+        """
+        from xu_huong_arxiv.bieu_do import BoVeBieuDo
+        from xu_huong_arxiv.phan_tich import BoPhanTichXuHuong
+
+        self._logger.info("=== BAT DAU GIAI DOAN: bieu-do ===")
+        df_sach = self._tai_du_lieu_sach()
+        bo_pt = BoPhanTichXuHuong(df_sach, self._cau_hinh)
+        bo_ve = BoVeBieuDo(bo_pt, self._cau_hinh)
+        self._logger.info("Khoi tao %s", repr(bo_ve))
+
+        thu_muc_hinh = self._cau_hinh.duong_dan["thu_muc_hinh"]
+        self._danh_sach_hinh = bo_ve.ve_tat_ca(thu_muc_hinh)
+        print("[xong] bieu-do")
+        return self._danh_sach_hinh
+
+    def ghi_tom_tat(self, thoi_gian_chay_giay: float) -> Path:
+        """Ghi tep ket_qua/tom_tat.json theo dung cau truc bat buoc muc 5.4.
+
+        Tham so:
+            thoi_gian_chay_giay: tong thoi gian chay cua phien hien tai (giay).
+
+        Tra ve:
+            Duong dan tep ket_qua/tom_tat.json.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        dd = self._cau_hinh.duong_dan
+        cu = self._doc_tom_tat_hien_co()
+
+        tep_meta = dd["du_lieu_trung_gian"].parent / "thong_ke_lam_sach.json"
+        if self._thong_ke_sach is None and tep_meta.exists():
+            try:
+                with tep_meta.open("r", encoding="utf-8") as f:
+                    meta = json.load(f)
+                self._so_dong_tho = int(meta.get("so_dong_tho", 0))
+                self._so_dong_sach = int(meta.get("so_dong_sach", 0))
+                self._thong_ke_sach = dict(meta.get("thong_ke_lam_sach", {}))
+            except (OSError, ValueError):
+                pass
+
+        thu_muc_hinh = dd["thu_muc_hinh"]
+        thu_muc_bang = dd["thu_muc_bang"]
+        ds_hinh = (
+            [_chuan_duong_dan_tuong_doi(p) for p in self._danh_sach_hinh]
+            if self._danh_sach_hinh
+            else (
+                sorted(_chuan_duong_dan_tuong_doi(p) for p in thu_muc_hinh.glob("*.png"))
+                if thu_muc_hinh.exists()
+                else cu.get("hinh", [])
+            )
+        )
+        ds_bang = (
+            [_chuan_duong_dan_tuong_doi(p) for p in self._danh_sach_bang]
+            if self._danh_sach_bang
+            else (
+                sorted(_chuan_duong_dan_tuong_doi(p) for p in thu_muc_bang.glob("*.csv"))
+                if thu_muc_bang.exists()
+                else cu.get("bang", [])
+            )
+        )
+
+        noi_dung = {
+            "nhom": self._cau_hinh.nhom,
+            "thanh_vien": self._cau_hinh.thanh_vien,
+            "cau_hoi": self._cau_hinh.cau_hoi,
+            "nguon_du_lieu": [
+                {
+                    "ten": "sieu du lieu thoi gian va tac gia arXiv",
+                    "loai": "csv",
+                    "duong_dan": _chuan_duong_dan_tuong_doi(dd["day_csv"]),
+                },
+                {
+                    "ten": "danh muc linh vuc arXiv",
+                    "loai": "json",
+                    "duong_dan": _chuan_duong_dan_tuong_doi(dd["category_json"]),
+                },
+                {
+                    "ten": "bang tra cuu danh muc arXiv",
+                    "loai": "csv",
+                    "duong_dan": _chuan_duong_dan_tuong_doi(dd["danh_muc_ngoai"]),
+                },
+            ],
+            "so_dong_tho": (
+                self._so_dong_tho
+                if self._so_dong_tho is not None
+                else int(cu.get("so_dong_tho", 0))
+            ),
+            "so_dong_sach": (
+                self._so_dong_sach
+                if self._so_dong_sach is not None
+                else int(cu.get("so_dong_sach", 0))
+            ),
+            "thong_ke_lam_sach": (
+                self._thong_ke_sach
+                if self._thong_ke_sach is not None
+                else cu.get(
+                    "thong_ke_lam_sach",
+                    {
+                        "gia_tri_thieu": 0,
+                        "ban_ghi_trung": 0,
+                        "kieu_sai": 0,
+                        "danh_muc_chuan_hoa": 0,
+                    },
+                )
+            ),
+            "ket_qua": (
+                self._ket_qua_cau_hoi
+                if self._ket_qua_cau_hoi is not None
+                else cu.get("ket_qua", {})
+            ),
+            "hinh": ds_hinh,
+            "bang": ds_bang,
+            "seed": self._cau_hinh.seed,
+            "phien_ban_python": platform.python_version(),
+            "thoi_gian_chay_giay": round(thoi_gian_chay_giay, 1),
+        }
+
+        tep_tom_tat = dd["tep_tom_tat"]
+        tep_tom_tat.parent.mkdir(parents=True, exist_ok=True)
+        with tep_tom_tat.open("w", encoding="utf-8") as f:
+            json.dump(noi_dung, f, ensure_ascii=False, indent=2)
+
+        self._logger.info(
+            "Da ghi tep tong hop '%s' (tong thoi gian %.1f giay).",
+            tep_tom_tat,
+            thoi_gian_chay_giay,
+        )
+        return tep_tom_tat
+
+
