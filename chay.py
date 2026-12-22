@@ -46,5 +46,77 @@ def _chuan_duong_dan_tuong_doi(duong_dan: Path) -> str:
     """
     return duong_dan.as_posix()
 
+def _cau_hinh_nhat_ky(tep_nhat_ky: Path, ghi_de: bool) -> logging.Logger:
+    """Thiet lap he thong ghi nhat ky logging ra tep ket_qua/nhat_ky.log.
+
+    Tham so:
+        tep_nhat_ky: duong dan toi tep nhat ky.
+        ghi_de: True neu tao moi tep nhat ky (giai doan tat-ca), False neu ghi noi.
+
+    Tra ve:
+        Doi tuong Logger cho chuong trinh chinh.
+
+    Ngoai le:
+        Khong phat sinh ngoai le.
+    """
+    tep_nhat_ky.parent.mkdir(parents=True, exist_ok=True)
+    che_do = "w" if ghi_de else "a"
+
+    goc_logger = logging.getLogger()
+    goc_logger.setLevel(logging.INFO)
+    for handler in list(goc_logger.handlers):
+        goc_logger.removeHandler(handler)
+        handler.close()
+
+    bo_ghi = logging.FileHandler(tep_nhat_ky, mode=che_do, encoding="utf-8")
+    bo_ghi.setFormatter(
+        logging.Formatter("%(asctime)s | %(levelname)s | %(name)s | %(message)s")
+    )
+    goc_logger.addHandler(bo_ghi)
+    return logging.getLogger("xu_huong_arxiv.chay")
+
+
+class QuyTrinhPhanTich:
+    """Dieu phoi toan bo bon giai doan xu ly du lieu, ghi log va xuat tom_tat.json.
+
+    Tham so:
+        cau_hinh: doi tuong CauHinh da duoc nap va kiem tra hop le.
+        logger: doi tuong logging.Logger de ghi nhat ky chi tiet.
+
+    Tra ve:
+        Khong tra ve gia tri.
+
+    Ngoai le:
+        Khong phat sinh ngoai le khi khoi tao.
+    """
+
+    def __init__(self, cau_hinh: Any, logger: logging.Logger) -> None:
+        """Khoi tao quy trinh phan tich va thiet lap seed tai lap.
+
+        Tham so:
+            cau_hinh: doi tuong CauHinh.
+            logger: doi tuong logging.Logger.
+
+        Tra ve:
+            None.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
+        self._cau_hinh = cau_hinh
+        self._logger = logger
+        self._df_hop_nhat: pd.DataFrame | None = None
+        self._df_sach: pd.DataFrame | None = None
+        self._thong_ke_sach: dict[str, int] | None = None
+        self._so_dong_tho: int | None = None
+        self._so_dong_sach: int | None = None
+        self._ket_qua_cau_hoi: dict[str, object] | None = None
+        self._danh_sach_bang: list[Path] = []
+        self._danh_sach_hinh: list[Path] = []
+
+        random.seed(self._cau_hinh.seed)
+        np.random.seed(self._cau_hinh.seed)
+
+
 
 
