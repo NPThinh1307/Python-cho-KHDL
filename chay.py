@@ -179,5 +179,69 @@ class QuyTrinhPhanTich:
         print("[xong] nap")
         return df_hop
 
+    def chay_lam_sach(self) -> pd.DataFrame:
+        """Thuc thi giai doan lam sach du lieu tu interim va xuat ra processed.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Bang DataFrame sach da duoc luu vao data/processed/.
+
+        Ngoai le:
+            LoiDuAnArxiv: khi thieu tep interim hoac du lieu khong hop le.
+        """
+        from xu_huong_arxiv.lam_sach import BoLamSachArxiv
+        from xu_huong_arxiv.nap import BoNapCsv
+
+        self._logger.info("=== BAT DAU GIAI DOAN: lam-sach ===")
+        dd = self._cau_hinh.duong_dan
+        ld = self._cau_hinh.luoc_do
+
+        if self._df_hop_nhat is None:
+            bo_nap_interim = BoNapCsv(
+                dd["du_lieu_trung_gian"], ld["cot_bat_buoc_hop_nhat"]
+            )
+            self._df_hop_nhat = bo_nap_interim.nap()
+
+        bo_lam_sach = BoLamSachArxiv(self._cau_hinh)
+        self._logger.info("Khoi tao %s", repr(bo_lam_sach))
+        df_sach = bo_lam_sach.lam_sach(self._df_hop_nhat)
+        thong_ke = bo_lam_sach.thong_ke_lam_sach(self._df_hop_nhat, df_sach)
+
+        tep_sach = dd["du_lieu_sach"]
+        tep_sach.parent.mkdir(parents=True, exist_ok=True)
+        df_sach.to_csv(tep_sach, index=False, encoding="utf-8")
+
+        self._df_sach = df_sach
+        self._so_dong_tho = int(len(self._df_hop_nhat))
+        self._so_dong_sach = int(len(df_sach))
+        self._thong_ke_sach = thong_ke
+
+        # Luu tam thong ke lam sach vao interim de cac giai doan sau doc lai khi chay le
+        tep_meta = dd["du_lieu_trung_gian"].parent / "thong_ke_lam_sach.json"
+        tep_meta.parent.mkdir(parents=True, exist_ok=True)
+        with tep_meta.open("w", encoding="utf-8") as f:
+            json.dump(
+                {
+                    "so_dong_tho": self._so_dong_tho,
+                    "so_dong_sach": self._so_dong_sach,
+                    "thong_ke_lam_sach": self._thong_ke_sach,
+                },
+                f,
+                ensure_ascii=False,
+                indent=2,
+            )
+
+        self._logger.info(
+            "Da luu du lieu sach '%s': vao=%d, ra=%d, bi_loai=%d.",
+            tep_sach,
+            self._so_dong_tho,
+            self._so_dong_sach,
+            self._so_dong_tho - self._so_dong_sach,
+        )
+        print("[xong] lam-sach")
+        return df_sach
+
 
 
