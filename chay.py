@@ -458,3 +458,33 @@ class QuyTrinhPhanTich:
         return tep_tom_tat
 
 
+def tao_bo_phan_tich_tham_so() -> argparse.ArgumentParser:
+    """Khoi tao bo phan tich tham so dong lenh argparse theo dung dac ta muc 5.3.
+
+    Tham so:
+        Khong nhan tham so.
+
+    Tra ve:
+        Doi tuong argparse.ArgumentParser voi hai co --giai-doan va --cau-hinh.
+
+    Ngoai le:
+        Khong phat sinh ngoai le.
+    """
+    parser = argparse.ArgumentParser(
+        description="Chuong trinh phan tich xu huong linh vuc khoa hoc tren du lieu arXiv."
+    )
+    parser.add_argument(
+        "--giai-doan",
+        required=True,
+        choices=CAC_GIAI_DOAN,
+        help="Giai doan can chay: nap, lam-sach, phan-tich, bieu-do, hoac tat-ca.",
+    )
+    parser.add_argument(
+        "--cau-hinh",
+        default="cau_hinh.yaml",
+        help="Duong dan toi tep cau hinh YAML (mac dinh: cau_hinh.yaml).",
+    )
+    return parser
+
+
+
