@@ -1,7 +1,8 @@
 du_an:
   nhom: "25"
+  ma_lop: "25KDL"
   thanh_vien: ["25280006", "25280009", "25280018", "25280040"]
-  cau_hoi: "Tren kho luu tru arXiv, nhung linh vuc nao tang truong manh nhat gan day va ty trong cong bo cung muc do lien nganh dich chuyen ra sao qua cac giai doan?"
+  cau_hoi: "Tren kho luu tru arXiv, nhung linh vuc nao phat trien manh gan day, ty trong va muc do lien nganh dich chuyen ra sao qua cac giai doan, cung su khac biet ve tac gia, phien ban va ty le xuat ban chinh thuc?"
   seed: 20262
 
 duong_dan:
@@ -19,17 +20,90 @@ duong_dan:
 luoc_do:
   cot_bat_buoc_day: ["id", "title", "versions", "authors_parsed"]
   cot_bat_buoc_cat: ["id", "categories"]
+  cot_bat_buoc_hop_nhat: ["id", "title", "versions", "authors_parsed", "categories"]
   cot_bat_buoc_danh_muc: ["ma_danh_muc", "ten_linh_vuc", "nhom_linh_vuc"]
-  cot_loai_bo: ["update_date"]
+  cot_bat_buoc_sach:
+    - "id"
+    - "nam_cong_bo"
+    - "thang_cong_bo"
+    - "giai_doan"
+    - "categories_chuan"
+    - "danh_muc_chinh"
+    - "ten_linh_vuc_chinh"
+    - "nhom_linh_vuc_chinh"
+    - "so_danh_muc"
+    - "la_lien_nganh"
+    - "so_tac_gia"
+    - "so_phien_ban"
+    - "co_doi"
+    - "co_journal_ref"
+    - "co_xuat_ban_chinh_thuc"
+  cot_kiem_tra_thieu: ["id", "title", "versions", "authors_parsed", "categories", "doi", "journal-ref"]
+  cot_loai_bo: ["update_date", "comments", "report-no", "license", "submitter", "authors", "versions", "authors_parsed"]
   tien_to_id_chuan: "https://arxiv.org/abs/"
   regex_id_arxiv: '(?:https?://arxiv\.org/abs/)?([a-zA-Z\-\.]+/[0-9]{7}|[0-9]{4}\.[0-9]{4,5})(?:v[0-9]+)?'
 
+chuan_hoa_danh_muc:
+  danh_muc_cu_can_anh_xa:
+    - "acc-phys"
+    - "adap-org"
+    - "alg-geom"
+    - "ao-sci"
+    - "atom-ph"
+    - "bayes-an"
+    - "chao-dyn"
+    - "chem-ph"
+    - "cmp-lg"
+    - "comp-gas"
+    - "dg-ga"
+    - "funct-an"
+    - "mtrl-th"
+    - "patt-sol"
+    - "plasm-ph"
+    - "q-alg"
+    - "solv-int"
+    - "supr-con"
+  quy_tac_nhom_du_phong:
+    cs: "Khoa hoc May tinh"
+    cmp-lg: "Khoa hoc May tinh"
+    math: "Toan hoc"
+    alg-geom: "Toan hoc"
+    dg-ga: "Toan hoc"
+    funct-an: "Toan hoc"
+    q-alg: "Toan hoc"
+    stat: "Thong ke"
+    eess: "Ky thuat Dien & He thong"
+    econ: "Kinh te hoc"
+    q-bio: "Sinh hoc Dinh luong"
+    q-fin: "Tai chinh Dinh luong"
+    astro-ph: "Vat ly"
+    cond-mat: "Vat ly"
+    gr-qc: "Vat ly"
+    hep-ex: "Vat ly"
+    hep-lat: "Vat ly"
+    hep-ph: "Vat ly"
+    hep-th: "Vat ly"
+    math-ph: "Vat ly"
+    nlin: "Vat ly"
+    nucl-ex: "Vat ly"
+    nucl-th: "Vat ly"
+    physics: "Vat ly"
+    quant-ph: "Vat ly"
+  nhom_mac_dinh: "Khac"
+
 phan_tich:
   giai_doan_gan_day_so_nam: 5
+  cua_so_trung_binh_truot: 3
+  nguong_bai_toi_thieu_cagr: 500
+  nguong_bai_toi_thieu_nam_dau_cagr: 50
+  nguong_lien_nganh_so_danh_muc: 2
+  nam_min_hop_le: 1990
+  nam_max_hop_le: 2030
   cac_moc_giai_doan:
     - {ten: "Truoc 2010", tu_nam: 1990, den_nam: 2009}
-    - {ten: "2010-2014",  tu_nam: 2010, den_nam: 2014}
-    - {ten: "2015-2019",  tu_nam: 2015, den_nam: 2019}
-    - {ten: "2020-nay",   tu_nam: 2020, den_nam: 2030}
+    - {ten: "2010-2014", tu_nam: 2010, den_nam: 2014}
+    - {ten: "2015-2019", tu_nam: 2015, den_nam: 2019}
+    - {ten: "2020-nay", tu_nam: 2020, den_nam: 2030}
   top_linh_vuc: 10
+  top_cap_lien_nganh: 10
   dpi_bieu_do: 150
