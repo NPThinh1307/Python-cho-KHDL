@@ -1,7 +1,7 @@
 """Cau hinh duong dan cho bo kiem thu pytest."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 THU_MUC_SRC = str(Path(__file__).resolve().parent.parent / "src")
 if THU_MUC_SRC not in sys.path:
