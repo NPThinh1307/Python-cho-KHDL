@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from lop_co_so import LoiCauHinhError
+from .lop_co_so import LoiCauHinhError
 
 DUONG_DAN_CAU_HINH_MAC_DINH = Path("cau_hinh.yaml")
 
@@ -269,7 +269,9 @@ class CauHinh:
 
         phan_tich = self._du_lieu["phan_tich"]
         if int(phan_tich.get("dpi_bieu_do", 0)) < 150:
-            raise LoiCauHinhError("Tham so 'phan_tich.dpi_bieu_do' phai tu 150 tro len.")
+            raise LoiCauHinhError(
+                "Tham so 'phan_tich.dpi_bieu_do' phai tu 150 tro len."
+            )
         if int(phan_tich.get("giai_doan_gan_day_so_nam", 0)) < 2:
             raise LoiCauHinhError(
                 "Tham so 'phan_tich.giai_doan_gan_day_so_nam' phai tu 2 tro len."
@@ -279,7 +281,9 @@ class CauHinh:
                 "Tham so 'phan_tich.cua_so_trung_binh_truot' phai la so nguyen duong."
             )
         if not phan_tich.get("cac_moc_giai_doan"):
-            raise LoiCauHinhError("Tham so 'phan_tich.cac_moc_giai_doan' khong duoc rong.")
+            raise LoiCauHinhError(
+                "Tham so 'phan_tich.cac_moc_giai_doan' khong duoc rong."
+            )
 
     def __repr__(self) -> str:
         """Tra ve chuoi bieu dien doi tuong CauHinh.
