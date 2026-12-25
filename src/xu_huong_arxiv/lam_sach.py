@@ -165,11 +165,7 @@ class BoLamSachArxiv:
         """
         la_na = cot_versions.isna()
         chuoi = cot_versions.where(~la_na, None).astype("string").str.strip()
-        la_hop_le_nhanh = (
-            (~la_na)
-            & chuoi.str.startswith("[")
-            & chuoi.str.endswith("]")
-        )
+        la_hop_le_nhanh = (~la_na) & chuoi.str.startswith("[") & chuoi.str.endswith("]")
 
         ngay_series = pd.Series(None, index=cot_versions.index, dtype="object")
         so_pb_series = pd.Series(np.nan, index=cot_versions.index, dtype="float64")
@@ -235,7 +231,9 @@ class BoLamSachArxiv:
         chuoi = cot_authors_parsed.where(~la_na, None).astype("string").str.strip()
         la_nhanh = (~la_na) & chuoi.str.startswith("[[") & chuoi.str.endswith("]]")
 
-        so_tg_series = pd.Series(np.nan, index=cot_authors_parsed.index, dtype="float64")
+        so_tg_series = pd.Series(
+            np.nan, index=cot_authors_parsed.index, dtype="float64"
+        )
         if bool(la_nhanh.any()):
             dem_ngan = chuoi.loc[la_nhanh].str.count(r"\],\s*\[")
             so_tg_series.loc[la_nhanh] = (dem_ngan + 1).astype("float64")
@@ -421,9 +419,9 @@ class BoLamSachArxiv:
         # 5. Chuan hoa categories, tinh so danh muc va gan nhan lien nganh
         ket_qua["categories_chuan"] = self.chuan_hoa_cot_danh_muc(ket_qua["categories"])
         ket_qua["title"] = ket_qua["title"].astype("object")
-        la_title_hop_le = (
-            ket_qua["title"].notna() & ket_qua["title"].astype(str).str.strip().ne("")
-        )
+        la_title_hop_le = ket_qua["title"].notna() & ket_qua["title"].astype(
+            str
+        ).str.strip().ne("")
 
         # 6. Loai dong thieu/sai truong cot loi sau khi trich xuat
         nam_min = int(self._cau_hinh.phan_tich.get("nam_min_hop_le", 1990))
@@ -463,20 +461,16 @@ class BoLamSachArxiv:
         ket_qua["la_lien_nganh"] = ket_qua["so_danh_muc"] >= nguong_ln
 
         danh_muc_duy_nhat = ket_qua["danh_muc_chinh"].unique()
-        anh_xa_ten = {
-            ma: self.anh_xa_danh_muc(ma)[0] for ma in danh_muc_duy_nhat
-        }
-        anh_xa_nhom = {
-            ma: self.anh_xa_danh_muc(ma)[1] for ma in danh_muc_duy_nhat
-        }
+        anh_xa_ten = {ma: self.anh_xa_danh_muc(ma)[0] for ma in danh_muc_duy_nhat}
+        anh_xa_nhom = {ma: self.anh_xa_danh_muc(ma)[1] for ma in danh_muc_duy_nhat}
         ket_qua["ten_linh_vuc_chinh"] = ket_qua["danh_muc_chinh"].map(anh_xa_ten)
         ket_qua["nhom_linh_vuc_chinh"] = ket_qua["danh_muc_chinh"].map(anh_xa_nhom)
 
         # 8. Chuan hoa co xuat ban chinh thuc (doi va journal-ref)
         if "doi" in ket_qua.columns:
-            ket_qua["co_doi"] = (
-                ket_qua["doi"].notna() & ket_qua["doi"].astype(str).str.strip().ne("")
-            )
+            ket_qua["co_doi"] = ket_qua["doi"].notna() & ket_qua["doi"].astype(
+                str
+            ).str.strip().ne("")
         else:
             ket_qua["co_doi"] = False
 
@@ -486,10 +480,9 @@ class BoLamSachArxiv:
             else ("journal_ref" if "journal_ref" in ket_qua.columns else None)
         )
         if cot_jref is not None:
-            ket_qua["co_journal_ref"] = (
-                ket_qua[cot_jref].notna()
-                & ket_qua[cot_jref].astype(str).str.strip().ne("")
-            )
+            ket_qua["co_journal_ref"] = ket_qua[cot_jref].notna() & ket_qua[
+                cot_jref
+            ].astype(str).str.strip().ne("")
         else:
             ket_qua["co_journal_ref"] = False
 
@@ -499,7 +492,10 @@ class BoLamSachArxiv:
 
         # 9. Chuan hoa tieu de va chon thu tu cot gon gang, xac dinh
         ket_qua["title"] = (
-            ket_qua["title"].astype(str).str.replace(r"\s+", " ", regex=True).str.strip()
+            ket_qua["title"]
+            .astype(str)
+            .str.replace(r"\s+", " ", regex=True)
+            .str.strip()
         )
         cac_cot_ra = [
             "id",
