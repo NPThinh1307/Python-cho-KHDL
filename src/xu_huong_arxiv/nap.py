@@ -41,16 +41,6 @@ class BoNapCsv(BoNapDuLieu):
         logger.info("Da nap %s voi %d dong, %d cot.", repr(self), len(df), df.shape[1])
         return df
 
-    def kiem_tra_luoc_do(self, df: pd.DataFrame) -> None:
-        """Kiem tra xem co thieu cot nao trong cot bat buoc khong."""
-        if df.empty:
-            raise LoiDuLieuRongError(f"Bang du lieu rong trong tep: {self._duong_dan}")
-        thieu = [cot for cot in self._cot_bat_buoc if cot not in df.columns]
-        if thieu:
-            raise ThieuCotError(
-                f"Tep '{self._duong_dan}' thieu cot bat buoc: {', '.join(thieu)}"
-            )
-
 
 class BoNapJson(BoNapDuLieu):
     """Doc file Jsonl. Tham so gom duong dan va cac cot bat buoc"""
@@ -130,16 +120,6 @@ class BoNapJson(BoNapDuLieu):
             df["id"] = df["id"].astype("object")
         return df
 
-    def kiem_tra_luoc_do(self, df: pd.DataFrame) -> None:
-        """Kiem tra xem co thieu cot bat buoc nao khong."""
-        if df.empty:
-            raise LoiDuLieuRongError(f"Bang du lieu rong trong tep: {self._duong_dan}")
-        thieu = [cot for cot in self._cot_bat_buoc if cot not in df.columns]
-        if thieu:
-            raise ThieuCotError(
-                f"Tep '{self._duong_dan}' thieu cot bat buoc: {', '.join(thieu)}"
-            )
-
 
 class BoNapDanhMuc(BoNapDuLieu):
     """
@@ -185,16 +165,6 @@ class BoNapDanhMuc(BoNapDuLieu):
         }
         logger.info("Da nap %s voi %d ma danh muc.", repr(self), len(self))
         return df
-
-    def kiem_tra_luoc_do(self, df: pd.DataFrame) -> None:
-        """Kiem tra bang danh muc co du 3 cot bat buoc va khong rong."""
-        if df.empty:
-            raise LoiDuLieuRongError(f"Bang danh muc rong trong tep: {self._duong_dan}")
-        thieu = [cot for cot in self._cot_bat_buoc if cot not in df.columns]
-        if thieu:
-            raise ThieuCotError(
-                f"Tep danh muc '{self._duong_dan}' thieu cot bat buoc: {', '.join(thieu)}"
-            )
 
     def __len__(self) -> int:
         """Tra ve so luong ma danh muc da duoc nap vao bang tra cuu."""
