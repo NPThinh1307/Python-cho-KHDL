@@ -201,10 +201,8 @@ class BoNapDuLieu(ABC):
             ThieuCotError: khi bang thieu cot bat buoc.
         """
 
-    @abstractmethod
     def kiem_tra_luoc_do(self, df: pd.DataFrame) -> None:
         """Kiem tra bang du lieu co day du cot bat buoc va hop le khong.
-
         Tham so:
             df: bang DataFrame vua doc tu tep nguon.
 
@@ -215,3 +213,10 @@ class BoNapDuLieu(ABC):
             LoiDuLieuRongError: khi bang du lieu rong.
             ThieuCotError: khi thieu cot bat buoc.
         """
+        if df.empty:
+            raise LoiDuLieuRongError(f"Bang du lieu rong trong tep: {self._duong_dan}")
+        thieu = [cot for cot in self._cot_bat_buoc if cot not in df.columns]
+        if thieu:
+            raise ThieuCotError(
+                f"Tep '{self._duong_dan}' thieu cot bat buoc: {', '.join(thieu)}"
+            )
