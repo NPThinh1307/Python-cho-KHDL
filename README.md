@@ -12,7 +12,7 @@ Trên kho lưu trữ arXiv (giai đoạn 1992--2026), dự án trả lời đồ
 
 ## Nguồn dữ liệu
 
-Dự án hợp nhất hai nguồn dữ liệu thô độc lập qua khóa `id` và một bảng tra cứu danh mục chuẩn của arXiv (giấy phép CC0 1.0 Public Domain trên Kaggle arXiv Dataset, cho phép sử dụng cho mục đích học tập):
+Dự án hợp nhất hai nguồn dữ liệu thô độc lập của arXiv qua khóa `id` (giấy phép: `https://info.arxiv.org/help/license/index.html`) và một bảng tra cứu danh mục:
 
 - `data/raw/day.csv` (~1.45 GB, 3.000.169 dòng, 10 cột): Chứa mã định danh bài báo (`id` ở 2 dạng có/không có tiền tố URL), tiêu đề (`title`), lịch sử các phiên bản (`versions` dạng JSON), ngày cập nhật (`update_date`), danh sách tác giả đã tách (`authors_parsed` dạng JSON), `doi`, `journal-ref`, `comments`, `report-no`, `license`.
 - `data/raw/category.json` (~943 MB, 3.169.967 dòng JSON Lines, 6 cột): Chứa mã định danh bài báo chuẩn (`id` có tiền tố `https://arxiv.org/abs/`), tiêu đề, người nộp (`submitter`), `doi`, danh sách mã danh mục (`categories`), và chuỗi tác giả (`authors`).
