@@ -9,17 +9,39 @@ from .lop_co_so import (
     BoNapDuLieu,
     LoiDinhDangDuLieuError,
     LoiDuLieuRongError,
-    ThieuCotError,
 )
 
 logger = logging.getLogger(__name__)
 
 
 class BoNapCsv(BoNapDuLieu):
-    """Doc file csv. Tham so gom duong dan va cac cot bat buoc."""
+    """Doc tep CSV sieu du lieu bai bao arXiv va kiem tra cac cot bat buoc.
+
+    Tham so:
+        duong_dan: duong dan toi tep CSV nguon.
+        cot_bat_buoc: danh sach cot phai ton tai trong tep CSV.
+
+    Tra ve:
+        Khong tra ve gia tri.
+
+    Ngoai le:
+        Khong phat sinh ngoai le khi khoi tao; kiem tra khi goi nap().
+    """
 
     def nap(self) -> pd.DataFrame:
-        """Nap du lieu và tra ve Dataframe cua du lieu vua doc."""
+        """Doc tep CSV voi cot id giu nguyen kieu chuoi va kiem tra luoc do.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Bang DataFrame duoc nap tu tep CSV.
+
+        Ngoai le:
+            LoiDinhDangDuLieuError: khi tep khong ton tai hoac dinh dang CSV loi.
+            LoiDuLieuRongError: khi tep khong co dong du lieu nao.
+            ThieuCotError: khi thieu cot bat buoc.
+        """
         self.kiem_tra_ton_tai()
         try:
             df = pd.read_csv(
@@ -43,10 +65,33 @@ class BoNapCsv(BoNapDuLieu):
 
 
 class BoNapJson(BoNapDuLieu):
-    """Doc file Jsonl. Tham so gom duong dan va cac cot bat buoc"""
+    """Doc tep JSON Lines danh muc bai bao arXiv va kiem tra luoc do.
+
+    Tham so:
+        duong_dan: duong dan toi tep JSON Lines nguon.
+        cot_bat_buoc: danh sach cot phai ton tai trong tep JSON.
+
+    Tra ve:
+        Khong tra ve gia tri.
+
+    Ngoai le:
+        Khong phat sinh ngoai le khi khoi tao; kiem tra khi goi nap().
+    """
 
     def nap(self) -> pd.DataFrame:
-        """Doc du lieu va tra ve Dataframe cua du lieu vua doc"""
+        """Doc tep JSON Lines (hoac mang JSON) va kiem tra luoc do cot.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Bang DataFrame chua du lieu danh muc bai bao.
+
+        Ngoai le:
+            LoiDinhDangDuLieuError: khi tep khong ton tai hoac loi cu phap JSON.
+            LoiDuLieuRongError: khi tep JSON rong.
+            ThieuCotError: khi thieu cot bat buoc.
+        """
         self.kiem_tra_ton_tai()
         kich_thuoc = self._duong_dan.stat().st_size
         if kich_thuoc == 0:
@@ -85,7 +130,15 @@ class BoNapJson(BoNapDuLieu):
 
     def _doc_jsonl_toi_uu(self) -> pd.DataFrame:
         """Doc tep JSON Lines dung luong lon chi giu cac cot can thiet de toi uu RAM.
-        Khong nhan tham so. Tra ve DataFrame chua cac cot id, categories, doi, title (neu co).
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Bang DataFrame chua cac cot id, categories, doi, title (neu co).
+
+        Ngoai le:
+            ValueError: khi tep khong phai JSON Lines hop le.
         """
         cot_uu_tien = list(
             dict.fromkeys(
@@ -122,9 +175,17 @@ class BoNapJson(BoNapDuLieu):
 
 
 class BoNapDanhMuc(BoNapDuLieu):
-    """
-    Doc bang tra cuu anh xa ma danh muc arXiv sang ten linh vuc va nhom linh vuc. Tham so:
-    duong dan toi tep danh_muc_arxiv.csv, danh sach cot bat buoc cua bang danh muc.
+    """Doc bang tra cuu anh xa ma danh muc arXiv sang ten linh vuc va nhom linh vuc.
+
+    Tham so:
+        duong_dan: duong dan toi tep danh_muc_arxiv.csv.
+        cot_bat_buoc: danh sach cot bat buoc cua bang danh muc.
+
+    Tra ve:
+        Khong tra ve gia tri.
+
+    Ngoai le:
+        Khong phat sinh ngoai le khi khoi tao.
     """
 
     def __init__(
@@ -132,7 +193,18 @@ class BoNapDanhMuc(BoNapDuLieu):
         duong_dan: str | Path,
         cot_bat_buoc: list[str] | None = None,
     ) -> None:
-        """Khoi tao bo nap bang danh muc arXiv va bo dem tra cuu noi bo."""
+        """Khoi tao bo nap bang danh muc arXiv va bo dem tra cuu noi bo.
+
+        Tham so:
+            duong_dan: duong dan toi tep danh_muc_arxiv.csv.
+            cot_bat_buoc: danh sach cot bat buoc, mac dinh 3 cot chuan.
+
+        Tra ve:
+            None.
+
+        Ngoai le:
+            Khong phat sinh ngoai le khi khoi tao.
+        """
         cot_mac_dinh = ["ma_danh_muc", "ten_linh_vuc", "nhom_linh_vuc"]
         super().__init__(
             duong_dan=duong_dan,
@@ -141,7 +213,19 @@ class BoNapDanhMuc(BoNapDuLieu):
         self._ban_do: dict[str, tuple[str, str]] = {}
 
     def nap(self) -> pd.DataFrame:
-        """Doc tep bang tra cuu danh muc arXiv va xay dung tu dien tra cuu nhanh."""
+        """Doc tep bang tra cuu danh muc arXiv va xay dung tu dien tra cuu nhanh.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Bang DataFrame chua anh xa ma_danh_muc, ten_linh_vuc, nhom_linh_vuc.
+
+        Ngoai le:
+            LoiDinhDangDuLieuError: khi tep khong ton tai hoac doc loi.
+            LoiDuLieuRongError: khi bang danh muc rong.
+            ThieuCotError: khi thieu cot bat buoc.
+        """
         self.kiem_tra_ton_tai()
         try:
             df = pd.read_csv(self._duong_dan, dtype=str, encoding="utf-8")
@@ -167,15 +251,30 @@ class BoNapDanhMuc(BoNapDuLieu):
         return df
 
     def __len__(self) -> int:
-        """Tra ve so luong ma danh muc da duoc nap vao bang tra cuu."""
+        """Tra ve so luong ma danh muc da duoc nap vao bang tra cuu.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            So nguyen la so ma danh muc duy nhat.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
         return len(self._ban_do)
 
     def __getitem__(self, ma_danh_muc: str) -> tuple[str, str]:
         """Tra cuu ten linh vuc va nhom linh vuc theo ma danh muc arXiv.
+
         Tham so:
-            Ma danh muc arXiv, vi du 'cs.LG'.
+            ma_danh_muc: ma danh muc arXiv, vi du 'cs.LG'.
+
         Tra ve:
             Bo hai chuoi (ten_linh_vuc, nhom_linh_vuc).
+
+        Ngoai le:
+            LoiDinhDangDuLieuError: khi ma danh muc khong ton tai trong bang tra cuu.
         """
         ma_sach = str(ma_danh_muc).strip()
         if ma_sach not in self._ban_do:
@@ -186,7 +285,19 @@ class BoNapDanhMuc(BoNapDuLieu):
 
 
 class BoHopNhatNguon:
-    """Quan ly quan he chua cac bo nap de doi chieu khoa va hop nhat hai nguon arXiv."""
+    """Quan ly quan he chua cac bo nap de doi chieu khoa va hop nhat hai nguon arXiv.
+
+    Tham so:
+        bo_nap_day: doi tuong BoNapDuLieu doc nguon day.csv.
+        bo_nap_cat: doi tuong BoNapDuLieu doc nguon category.json.
+        cau_hinh: doi tuong CauHinh cua du an.
+
+    Tra ve:
+        Khong tra ve gia tri.
+
+    Ngoai le:
+        Khong phat sinh ngoai le khi khoi tao.
+    """
 
     def __init__(
         self,
@@ -194,10 +305,18 @@ class BoHopNhatNguon:
         bo_nap_cat: BoNapDuLieu,
         cau_hinh: CauHinh,
     ) -> None:
-        """Khoi tao bo hop nhat nguon voi cac bo nap thanh phan va cau hinh. Tham so:
-        bo_nap_day: bo nap doc tep day.csv.
-        bo_nap_cat: bo nap doc tep category.json.
-        cau_hinh: cau hinh du an chua tien to id chuan.
+        """Khoi tao bo hop nhat nguon voi cac bo nap thanh phan va cau hinh.
+
+        Tham so:
+            bo_nap_day: bo nap doc tep day.csv.
+            bo_nap_cat: bo nap doc tep category.json.
+            cau_hinh: cau hinh du an chua tien to id chuan.
+
+        Tra ve:
+            None.
+
+        Ngoai le:
+            Khong phat sinh ngoai le khi khoi tao.
         """
         self._bo_nap_day = bo_nap_day
         self._bo_nap_cat = bo_nap_cat
@@ -207,18 +326,45 @@ class BoHopNhatNguon:
     @property
     def thong_ke_doi_chieu(self) -> dict[str, int]:
         """Tra ve thong ke so khoa khop va khoa mo coi cua lan hop nhat gan nhat.
+
+        Tham so:
+            Khong nhan tham so.
+
         Tra ve:
             Tu dien ghi nhan so dong nguon, khoa duy nhat, khoa khop va khoa mo coi.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
         """
         return dict(self._thong_ke_doi_chieu)
 
     def __repr__(self) -> str:
-        """Tra ve chuoi mo ta bo hop nhat va hai bo nap nguon."""
+        """Tra ve chuoi mo ta bo hop nhat va hai bo nap nguon.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Chuoi bieu dien doi tuong BoHopNhatNguon.
+
+        Ngoai le:
+            Khong phat sinh ngoai le.
+        """
         return f"BoHopNhatNguon(day={self._bo_nap_day!r}, cat={self._bo_nap_cat!r})"
 
     def hop_nhat(self) -> pd.DataFrame:
         """Nap hai nguon, doi chieu khoa va ghep bang giu nguyen id tho de khau lam sach xu ly.
-        Tra ve DataFrame hop nhat giua day.csv va category.json theo khoa id chuan hoa tam.
+
+        Tham so:
+            Khong nhan tham so.
+
+        Tra ve:
+            Bang DataFrame hop nhat giua day.csv va category.json theo khoa id chuan hoa tam.
+
+        Ngoai le:
+            LoiDuLieuRongError: khi khong co khoa nao khop giua hai nguon.
+            LoiDinhDangDuLieuError: khi doc nguon loi.
+            ThieuCotError: khi nguon thieu cot bat buoc.
         """
         df_day = self._bo_nap_day.nap()
         df_cat = self._bo_nap_cat.nap()
@@ -312,7 +458,19 @@ class BoHopNhatNguon:
 
 
 def nap_du_lieu(duong_dan: str | Path) -> pd.DataFrame:
-    """Nap du lieu tu mot tep CSV, JSON Lines hoac thu muc raw chua hai nguon arXiv."""
+    """Nap du lieu tu mot tep CSV, JSON Lines hoac thu muc chua hai nguon arXiv.
+
+    Tham so:
+        duong_dan: duong dan toi tep CSV, tep JSON Lines, hoac thu muc nguon.
+
+    Tra ve:
+        Bang DataFrame duoc doc va kiem tra luoc do.
+
+    Ngoai le:
+        LoiDinhDangDuLieuError: khi duong dan khong ton tai hoac dinh dang khong ho tro.
+        LoiDuLieuRongError: khi du lieu doc ra rong.
+        ThieuCotError: khi bang du lieu thieu cot bat buoc.
+    """
     path = Path(duong_dan)
     cau_hinh = CauHinh.mac_dinh()
 
