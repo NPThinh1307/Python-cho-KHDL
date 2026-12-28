@@ -114,10 +114,6 @@ class QuyTrinhPhanTich:
         self._danh_sach_bang: list[Path] = []
         self._danh_sach_hinh: list[Path] = []
 
-        random.seed(self._cau_hinh.seed)
-        np.random.seed(self._cau_hinh.seed)
-
-
     def _doc_tom_tat_hien_co(self) -> dict[str, Any]:
         """Doc tep tom_tat.json hien co neu chay rieng le tung giai doan.
 

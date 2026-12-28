@@ -112,8 +112,7 @@ class CauHinh:
                 "cau_hoi": (
                     "Tren kho luu tru arXiv, nhung linh vuc nao phat trien manh "
                     "gan day va dac trung cong bo thay doi ra sao qua cac giai doan?"
-                ),
-                "seed": 20262,
+                )
             },
             "duong_dan": {
                 "day_csv": "data/raw/day.csv",
@@ -293,13 +292,13 @@ class CauHinh:
             Khong nhan tham so.
 
         Tra ve:
-            Chuoi mo ta nhom, seed va tep nguon cua cau hinh.
+            Chuoi mo ta nhom va tep nguon cua cau hinh.
 
         Ngoai le:
             Khong phat sinh ngoai le.
         """
         return (
-            f"CauHinh(nhom={self.nhom!r}, seed={self.seed}, "
+            f"CauHinh(nhom={self.nhom!r}, "
             f"tep={str(self._duong_dan_tep)!r})"
         )
 
@@ -378,21 +377,6 @@ class CauHinh:
             Khong phat sinh ngoai le.
         """
         return str(self._du_lieu["du_an"].get("cau_hoi", ""))
-
-    @property
-    def seed(self) -> int:
-        """Tra ve gia tri seed co dinh dam bao tinh tai lap.
-
-        Tham so:
-            Khong nhan tham so.
-
-        Tra ve:
-            So nguyen seed.
-
-        Ngoai le:
-            Khong phat sinh ngoai le.
-        """
-        return int(self._du_lieu["du_an"].get("seed", 20262))
 
     @property
     def duong_dan(self) -> dict[str, Path]:

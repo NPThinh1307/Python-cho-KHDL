@@ -3,7 +3,6 @@ du_an:
   ma_lop: "25KDL"
   thanh_vien: ["25280006", "25280009", "25280018", "25280040"]
   cau_hoi: "Tren kho luu tru arXiv, nhung linh vuc nao phat trien manh gan day, ty trong va muc do lien nganh dich chuyen ra sao qua cac giai doan, cung su khac biet ve tac gia, phien ban va ty le xuat ban chinh thuc?"
-  seed: 20262
 
 duong_dan:
   day_csv: "data/raw/day.csv"
