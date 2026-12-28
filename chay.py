@@ -547,6 +547,7 @@ def chuan_bi_du_lieu(cau_hinh: Any) -> None:
     with ZipFile(tep_zip, "r") as tep:
         tep.extractall(data)
 
+    tep_zip.unlink()
     print("[data] Giai nen thanh cong.")
 
 
