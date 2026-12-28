@@ -112,7 +112,7 @@ class CauHinh:
                 "cau_hoi": (
                     "Tren kho luu tru arXiv, nhung linh vuc nao phat trien manh "
                     "gan day va dac trung cong bo thay doi ra sao qua cac giai doan?"
-                )
+                ),
             },
             "duong_dan": {
                 "day_csv": "data/raw/day.csv",
@@ -297,10 +297,7 @@ class CauHinh:
         Ngoai le:
             Khong phat sinh ngoai le.
         """
-        return (
-            f"CauHinh(nhom={self.nhom!r}, "
-            f"tep={str(self._duong_dan_tep)!r})"
-        )
+        return f"CauHinh(nhom={self.nhom!r}, " f"tep={str(self._duong_dan_tep)!r})"
 
     def __eq__(self, other: object) -> bool:
         """So sanh hai doi tuong CauHinh dua tren noi dung tu dien cau hinh.
@@ -514,3 +511,23 @@ class CauHinh:
             Khong phat sinh ngoai le.
         """
         return int(self._du_lieu["phan_tich"].get("dpi_bieu_do", 150))
+
+    @property
+    def duong_dan_drive(self) -> str:
+        """Tra ve duong dan den drive cua dataset
+
+        Tham so:
+            Khong nhan tham so
+
+        Tra ve:
+            Duong dan den drive cua dataset
+
+        Ngoai le:
+            Khong phat sinh ngoai le
+        """
+        return str(
+            self._du_lieu.get(
+                "duong_dan_drive",
+                "https://drive.google.com/file/d/1XLUWaL3N4FjIZ5kblRsbVnccEQF6nvPS/view?usp=sharing",
+            )
+        )

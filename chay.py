@@ -13,6 +13,7 @@ import pandas as pd
 
 CAC_GIAI_DOAN = ("nap", "lam-sach", "phan-tich", "bieu-do", "tat-ca")
 
+
 def _chuan_bi_duong_dan_goi() -> None:
     """Bo sung thu muc src vao sys.path de nhap goi xu_huong_arxiv.
 
@@ -43,6 +44,7 @@ def _chuan_duong_dan_tuong_doi(duong_dan: Path) -> str:
         Khong phat sinh ngoai le.
     """
     return duong_dan.as_posix()
+
 
 def _cau_hinh_nhat_ky(tep_nhat_ky: Path, ghi_de: bool) -> logging.Logger:
     """Thiet lap he thong ghi nhat ky logging ra tep ket_qua/nhat_ky.log.
@@ -153,8 +155,12 @@ class QuyTrinhPhanTich:
         duong_dan_cau_hinh = self._cau_hinh.duong_dan
         luoc_do_cau_hinh = self._cau_hinh.luoc_do
 
-        bo_day = BoNapCsv(duong_dan_cau_hinh["day_csv"], luoc_do_cau_hinh["cot_bat_buoc_day"])
-        bo_cat = BoNapJson(duong_dan_cau_hinh["category_json"], luoc_do_cau_hinh["cot_bat_buoc_cat"])
+        bo_day = BoNapCsv(
+            duong_dan_cau_hinh["day_csv"], luoc_do_cau_hinh["cot_bat_buoc_day"]
+        )
+        bo_cat = BoNapJson(
+            duong_dan_cau_hinh["category_json"], luoc_do_cau_hinh["cot_bat_buoc_cat"]
+        )
         bo_hop = BoHopNhatNguon(bo_day, bo_cat, self._cau_hinh)
 
         df_hop = bo_hop.hop_nhat()
@@ -194,7 +200,8 @@ class QuyTrinhPhanTich:
 
         if self._df_hop_nhat is None:
             bo_nap_interim = BoNapCsv(
-                duong_dan_cau_hinh["du_lieu_trung_gian"], luoc_do_cau_hinh["cot_bat_buoc_hop_nhat"]
+                duong_dan_cau_hinh["du_lieu_trung_gian"],
+                luoc_do_cau_hinh["cot_bat_buoc_hop_nhat"],
             )
             self._df_hop_nhat = bo_nap_interim.nap()
 
@@ -213,7 +220,9 @@ class QuyTrinhPhanTich:
         self._thong_ke_sach = thong_ke
 
         # Luu tam thong ke lam sach vao interim de cac giai doan sau doc lai khi chay le
-        tep_meta = duong_dan_cau_hinh["du_lieu_trung_gian"].parent / "thong_ke_lam_sach.json"
+        tep_meta = (
+            duong_dan_cau_hinh["du_lieu_trung_gian"].parent / "thong_ke_lam_sach.json"
+        )
         tep_meta.parent.mkdir(parents=True, exist_ok=True)
         with tep_meta.open("w", encoding="utf-8") as f:
             json.dump(
@@ -256,9 +265,16 @@ class QuyTrinhPhanTich:
 
         duong_dan_cau_hinh = self._cau_hinh.duong_dan
         luoc_do_cau_hinh = self._cau_hinh.luoc_do
-        bo_nap = BoNapCsv(duong_dan_cau_hinh["du_lieu_sach"], luoc_do_cau_hinh["cot_bat_buoc_sach"])
+        bo_nap = BoNapCsv(
+            duong_dan_cau_hinh["du_lieu_sach"], luoc_do_cau_hinh["cot_bat_buoc_sach"]
+        )
         df_sach = bo_nap.nap()
-        for cot_bool in ("la_lien_nganh", "co_doi", "co_journal_ref", "co_xuat_ban_chinh_thuc"):
+        for cot_bool in (
+            "la_lien_nganh",
+            "co_doi",
+            "co_journal_ref",
+            "co_xuat_ban_chinh_thuc",
+        ):
             if cot_bool in df_sach.columns:
                 df_sach[cot_bool] = df_sach[cot_bool].astype(bool)
         self._df_sach = df_sach
@@ -289,13 +305,22 @@ class QuyTrinhPhanTich:
 
         cac_bang: list[tuple[str, pd.DataFrame]] = [
             ("b1_tang_truong_danh_muc_gan_day.csv", bo_pt.bang_tang_truong_gan_day()),
-            ("b2_phat_trien_theo_giai_doan.csv", bo_pt.bang_phat_trien_theo_giai_doan()),
+            (
+                "b2_phat_trien_theo_giai_doan.csv",
+                bo_pt.bang_phat_trien_theo_giai_doan(),
+            ),
             ("b3_chuoi_thoi_gian_truot_3_nam.csv", bo_pt.bang_chuoi_thoi_gian_truot()),
-            ("b4_lien_nganh_theo_giai_doan.csv", bo_pt.bang_lien_nganh_theo_giai_doan()),
+            (
+                "b4_lien_nganh_theo_giai_doan.csv",
+                bo_pt.bang_lien_nganh_theo_giai_doan(),
+            ),
             ("b5_top_cap_dong_xuat_hien.csv", bo_pt.bang_top_cap_dong_xuat_hien()),
             ("b6_tac_gia_va_phien_ban.csv", bo_pt.bang_tac_gia_va_phien_ban()),
             ("b7_xuat_ban_chinh_thuc.csv", bo_pt.bang_xuat_ban_chinh_thuc()),
-            ("b8_tong_hop_theo_nhom_linh_vuc.csv", bo_pt.tong_hop(["nhom_linh_vuc_chinh"])),
+            (
+                "b8_tong_hop_theo_nhom_linh_vuc.csv",
+                bo_pt.tong_hop(["nhom_linh_vuc_chinh"]),
+            ),
         ]
 
         self._danh_sach_bang = []
@@ -308,7 +333,6 @@ class QuyTrinhPhanTich:
         self._ket_qua_cau_hoi = bo_pt.tra_loi_cau_hoi()
         print("[xong] phan-tich")
         return self._ket_qua_cau_hoi
-
 
     def chay_bieu_do(self) -> list[Path]:
         """Thuc thi giai doan truc quan hoa va luu 5 bieu do PNG vao ket_qua/hinh/.
@@ -351,7 +375,9 @@ class QuyTrinhPhanTich:
         duong_dan_cau_hinh = self._cau_hinh.duong_dan
         cu = self._doc_tom_tat_hien_co()
 
-        tep_meta = duong_dan_cau_hinh["du_lieu_trung_gian"].parent / "thong_ke_lam_sach.json"
+        tep_meta = (
+            duong_dan_cau_hinh["du_lieu_trung_gian"].parent / "thong_ke_lam_sach.json"
+        )
         if self._thong_ke_sach is None and tep_meta.exists():
             try:
                 with tep_meta.open("r", encoding="utf-8") as f:
@@ -368,7 +394,9 @@ class QuyTrinhPhanTich:
             [_chuan_duong_dan_tuong_doi(p) for p in self._danh_sach_hinh]
             if self._danh_sach_hinh
             else (
-                sorted(_chuan_duong_dan_tuong_doi(p) for p in thu_muc_hinh.glob("*.png"))
+                sorted(
+                    _chuan_duong_dan_tuong_doi(p) for p in thu_muc_hinh.glob("*.png")
+                )
                 if thu_muc_hinh.exists()
                 else cu.get("hinh", [])
             )
@@ -377,7 +405,9 @@ class QuyTrinhPhanTich:
             [_chuan_duong_dan_tuong_doi(p) for p in self._danh_sach_bang]
             if self._danh_sach_bang
             else (
-                sorted(_chuan_duong_dan_tuong_doi(p) for p in thu_muc_bang.glob("*.csv"))
+                sorted(
+                    _chuan_duong_dan_tuong_doi(p) for p in thu_muc_bang.glob("*.csv")
+                )
                 if thu_muc_bang.exists()
                 else cu.get("bang", [])
             )
@@ -391,17 +421,23 @@ class QuyTrinhPhanTich:
                 {
                     "ten": "sieu du lieu thoi gian va tac gia arXiv",
                     "loai": "csv",
-                    "duong_dan": _chuan_duong_dan_tuong_doi(duong_dan_cau_hinh["day_csv"]),
+                    "duong_dan": _chuan_duong_dan_tuong_doi(
+                        duong_dan_cau_hinh["day_csv"]
+                    ),
                 },
                 {
                     "ten": "danh muc linh vuc arXiv",
                     "loai": "json",
-                    "duong_dan": _chuan_duong_dan_tuong_doi(duong_dan_cau_hinh["category_json"]),
+                    "duong_dan": _chuan_duong_dan_tuong_doi(
+                        duong_dan_cau_hinh["category_json"]
+                    ),
                 },
                 {
                     "ten": "bang tra cuu danh muc arXiv",
                     "loai": "csv",
-                    "duong_dan": _chuan_duong_dan_tuong_doi(duong_dan_cau_hinh["danh_muc_ngoai"]),
+                    "duong_dan": _chuan_duong_dan_tuong_doi(
+                        duong_dan_cau_hinh["danh_muc_ngoai"]
+                    ),
                 },
             ],
             "so_dong_tho": (
@@ -479,6 +515,41 @@ def tao_bo_phan_tich_tham_so() -> argparse.ArgumentParser:
     )
     return parser
 
+
+def chuan_bi_du_lieu(cau_hinh: Any) -> None:
+    import gdown
+    from zipfile import ZipFile, is_zipfile
+
+    data = Path("data")
+    raw = data / "raw"
+    tep_zip = data / "data.zip"
+
+    if raw.is_dir():
+        print("[data] Da co raw. Bo qua tai.")
+        return
+
+    data.mkdir(parents=True, exist_ok=True)
+
+    if not is_zipfile(tep_zip):
+        print("[data] Dang tai ZIP tu Drive...")
+
+        ket_qua = gdown.download(
+            url=cau_hinh.duong_dan_drive,
+            output=str(tep_zip),
+            quiet=False,
+        )
+
+        if ket_qua is None or not is_zipfile(tep_zip):
+            raise ValueError("Tai ZIP that bai.")
+
+    print("[data] Dang giai nen...")
+
+    with ZipFile(tep_zip, "r") as tep:
+        tep.extractall(data)
+
+    print("[data] Giai nen thanh cong.")
+
+
 def main(argv: list[str] | None = None) -> int:
     """Ham dieu phoi chinh cho diem vao chay.py, bat moi ngoai le sach se.
 
@@ -505,6 +576,12 @@ def main(argv: list[str] | None = None) -> int:
     bat_dau = time.perf_counter()
     try:
         cau_hinh = CauHinh.tu_tep(tham_so.cau_hinh)
+        if tham_so.giai_doan in ("nap", "tat-ca"):
+            chuan_bi_du_lieu(cau_hinh)
+        logger = _cau_hinh_nhat_ky(
+            cau_hinh.duong_dan["tep_nhat_ky"],
+            ghi_de=(tham_so.giai_doan == "tat-ca"),
+        )
         logger = _cau_hinh_nhat_ky(
             cau_hinh.duong_dan["tep_nhat_ky"],
             ghi_de=(tham_so.giai_doan == "tat-ca"),
@@ -542,4 +619,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
