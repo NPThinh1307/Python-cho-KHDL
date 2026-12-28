@@ -4,13 +4,11 @@ import argparse
 import json
 import logging
 import platform
-import random
 import sys
 import time
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 import pandas as pd
 
 CAC_GIAI_DOAN = ("nap", "lam-sach", "phan-tich", "bieu-do", "tat-ca")
@@ -91,7 +89,7 @@ class QuyTrinhPhanTich:
     """
 
     def __init__(self, cau_hinh: Any, logger: logging.Logger) -> None:
-        """Khoi tao quy trinh phan tich va thiet lap seed tai lap.
+        """Khoi tao quy trinh phan tich.
 
         Tham so:
             cau_hinh: doi tuong CauHinh.
@@ -152,15 +150,15 @@ class QuyTrinhPhanTich:
         from xu_huong_arxiv.nap import BoHopNhatNguon, BoNapCsv, BoNapJson
 
         self._logger.info("=== BAT DAU GIAI DOAN: nap ===")
-        dd = self._cau_hinh.duong_dan
-        ld = self._cau_hinh.luoc_do
+        duong_dan_cau_hinh = self._cau_hinh.duong_dan
+        luoc_do_cau_hinh = self._cau_hinh.luoc_do
 
-        bo_day = BoNapCsv(dd["day_csv"], ld["cot_bat_buoc_day"])
-        bo_cat = BoNapJson(dd["category_json"], ld["cot_bat_buoc_cat"])
+        bo_day = BoNapCsv(duong_dan_cau_hinh["day_csv"], luoc_do_cau_hinh["cot_bat_buoc_day"])
+        bo_cat = BoNapJson(duong_dan_cau_hinh["category_json"], luoc_do_cau_hinh["cot_bat_buoc_cat"])
         bo_hop = BoHopNhatNguon(bo_day, bo_cat, self._cau_hinh)
 
         df_hop = bo_hop.hop_nhat()
-        tep_interim = dd["du_lieu_trung_gian"]
+        tep_interim = duong_dan_cau_hinh["du_lieu_trung_gian"]
         tep_interim.parent.mkdir(parents=True, exist_ok=True)
         df_hop.to_csv(tep_interim, index=False, encoding="utf-8")
 
@@ -191,12 +189,12 @@ class QuyTrinhPhanTich:
         from xu_huong_arxiv.nap import BoNapCsv
 
         self._logger.info("=== BAT DAU GIAI DOAN: lam-sach ===")
-        dd = self._cau_hinh.duong_dan
-        ld = self._cau_hinh.luoc_do
+        duong_dan_cau_hinh = self._cau_hinh.duong_dan
+        luoc_do_cau_hinh = self._cau_hinh.luoc_do
 
         if self._df_hop_nhat is None:
             bo_nap_interim = BoNapCsv(
-                dd["du_lieu_trung_gian"], ld["cot_bat_buoc_hop_nhat"]
+                duong_dan_cau_hinh["du_lieu_trung_gian"], luoc_do_cau_hinh["cot_bat_buoc_hop_nhat"]
             )
             self._df_hop_nhat = bo_nap_interim.nap()
 
@@ -205,7 +203,7 @@ class QuyTrinhPhanTich:
         df_sach = bo_lam_sach.lam_sach(self._df_hop_nhat)
         thong_ke = bo_lam_sach.thong_ke_lam_sach(self._df_hop_nhat, df_sach)
 
-        tep_sach = dd["du_lieu_sach"]
+        tep_sach = duong_dan_cau_hinh["du_lieu_sach"]
         tep_sach.parent.mkdir(parents=True, exist_ok=True)
         df_sach.to_csv(tep_sach, index=False, encoding="utf-8")
 
@@ -215,7 +213,7 @@ class QuyTrinhPhanTich:
         self._thong_ke_sach = thong_ke
 
         # Luu tam thong ke lam sach vao interim de cac giai doan sau doc lai khi chay le
-        tep_meta = dd["du_lieu_trung_gian"].parent / "thong_ke_lam_sach.json"
+        tep_meta = duong_dan_cau_hinh["du_lieu_trung_gian"].parent / "thong_ke_lam_sach.json"
         tep_meta.parent.mkdir(parents=True, exist_ok=True)
         with tep_meta.open("w", encoding="utf-8") as f:
             json.dump(
@@ -256,9 +254,9 @@ class QuyTrinhPhanTich:
         if self._df_sach is not None:
             return self._df_sach
 
-        dd = self._cau_hinh.duong_dan
-        ld = self._cau_hinh.luoc_do
-        bo_nap = BoNapCsv(dd["du_lieu_sach"], ld["cot_bat_buoc_sach"])
+        duong_dan_cau_hinh = self._cau_hinh.duong_dan
+        luoc_do_cau_hinh = self._cau_hinh.luoc_do
+        bo_nap = BoNapCsv(duong_dan_cau_hinh["du_lieu_sach"], luoc_do_cau_hinh["cot_bat_buoc_sach"])
         df_sach = bo_nap.nap()
         for cot_bool in ("la_lien_nganh", "co_doi", "co_journal_ref", "co_xuat_ban_chinh_thuc"):
             if cot_bool in df_sach.columns:
@@ -350,10 +348,10 @@ class QuyTrinhPhanTich:
         Ngoai le:
             Khong phat sinh ngoai le.
         """
-        dd = self._cau_hinh.duong_dan
+        duong_dan_cau_hinh = self._cau_hinh.duong_dan
         cu = self._doc_tom_tat_hien_co()
 
-        tep_meta = dd["du_lieu_trung_gian"].parent / "thong_ke_lam_sach.json"
+        tep_meta = duong_dan_cau_hinh["du_lieu_trung_gian"].parent / "thong_ke_lam_sach.json"
         if self._thong_ke_sach is None and tep_meta.exists():
             try:
                 with tep_meta.open("r", encoding="utf-8") as f:
@@ -364,8 +362,8 @@ class QuyTrinhPhanTich:
             except (OSError, ValueError):
                 pass
 
-        thu_muc_hinh = dd["thu_muc_hinh"]
-        thu_muc_bang = dd["thu_muc_bang"]
+        thu_muc_hinh = duong_dan_cau_hinh["thu_muc_hinh"]
+        thu_muc_bang = duong_dan_cau_hinh["thu_muc_bang"]
         ds_hinh = (
             [_chuan_duong_dan_tuong_doi(p) for p in self._danh_sach_hinh]
             if self._danh_sach_hinh
@@ -393,17 +391,17 @@ class QuyTrinhPhanTich:
                 {
                     "ten": "sieu du lieu thoi gian va tac gia arXiv",
                     "loai": "csv",
-                    "duong_dan": _chuan_duong_dan_tuong_doi(dd["day_csv"]),
+                    "duong_dan": _chuan_duong_dan_tuong_doi(duong_dan_cau_hinh["day_csv"]),
                 },
                 {
                     "ten": "danh muc linh vuc arXiv",
                     "loai": "json",
-                    "duong_dan": _chuan_duong_dan_tuong_doi(dd["category_json"]),
+                    "duong_dan": _chuan_duong_dan_tuong_doi(duong_dan_cau_hinh["category_json"]),
                 },
                 {
                     "ten": "bang tra cuu danh muc arXiv",
                     "loai": "csv",
-                    "duong_dan": _chuan_duong_dan_tuong_doi(dd["danh_muc_ngoai"]),
+                    "duong_dan": _chuan_duong_dan_tuong_doi(duong_dan_cau_hinh["danh_muc_ngoai"]),
                 },
             ],
             "so_dong_tho": (
@@ -436,12 +434,11 @@ class QuyTrinhPhanTich:
             ),
             "hinh": ds_hinh,
             "bang": ds_bang,
-            "seed": self._cau_hinh.seed,
             "phien_ban_python": platform.python_version(),
             "thoi_gian_chay_giay": round(thoi_gian_chay_giay, 1),
         }
 
-        tep_tom_tat = dd["tep_tom_tat"]
+        tep_tom_tat = duong_dan_cau_hinh["tep_tom_tat"]
         tep_tom_tat.parent.mkdir(parents=True, exist_ok=True)
         with tep_tom_tat.open("w", encoding="utf-8") as f:
             json.dump(noi_dung, f, ensure_ascii=False, indent=2)
@@ -513,10 +510,10 @@ def main(argv: list[str] | None = None) -> int:
             ghi_de=(tham_so.giai_doan == "tat-ca"),
         )
         logger.info(
-            "Khoi dong chuong trinh: giai_doan=%s, cau_hinh=%s, %s",
+            "Khoi dong chuong trinh: giai_doan=%s, cau_hinh=%s, %r",
             tham_so.giai_doan,
             tham_so.cau_hinh,
-            repr(cau_hinh),
+            cau_hinh,
         )
 
         quy_trinh = QuyTrinhPhanTich(cau_hinh, logger)

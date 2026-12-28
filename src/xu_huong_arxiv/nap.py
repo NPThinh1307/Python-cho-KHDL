@@ -156,7 +156,7 @@ class BoNapJson(BoNapDuLieu):
                     continue
                 ban_ghi = loads(dong_sach)
                 if not isinstance(ban_ghi, dict):
-                    raise ValueError("Dong JSON Lines khong phai doi tuong dict.")
+                    raise TypeError("Dong JSON Lines khong phai doi tuong dict.")
                 if not cot_giu:
                     cot_giu = [c for c in cot_uu_tien if c in ban_ghi]
                     for c in ban_ghi:
