@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+
 from .lop_co_so import LoiCauHinhError
 
 DUONG_DAN_CAU_HINH_MAC_DINH = Path("cau_hinh.yaml")
